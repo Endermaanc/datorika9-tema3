@@ -20,7 +20,7 @@ img { max-width: 100%; height: auto; }
 </head>
 <body>
 <h1>Ieroču meklētājs</h1>
-<p id="noteikumi">Atrodi ieročus ne vairāk kā 4 gājienos!</p>
+<p id="noteikumi">Atrodi ieročus ne vairāk kā 4 gājienos! 1. gājienā iegūsi 45 punktus. 2. gājienā iegūsi 35 punktus. 3. gājienā iegūsi 25 punktus. 4. gājienā iegūsi 15 puntkus.</p>
 <div class="panelis">
   <label for="vards">Karavīrs</label>
   <input id="vards" value="Karavīrs">
@@ -67,20 +67,21 @@ function izveleties(vieta) {
   const atlikusie = gajienuLimits - gajieni;
 
   // === 2. UZDEVUMS — PAPILDINI ŠEIT: pievieno izvēlēto vietu masīvam apmekletas ===
+  apmekletas.push(vieta);
 
   let zina = "";
 
   // === 2. UZDEVUMS — MAINI ŠEIT: punktu formula un trīs iznākumu paziņojumi ===
   if (vieta === dargumuVieta) {
-    punkti = 10;
-    zina = "Uzvara! " + speletajs + " atrada dārgumus vietā: " + vieta + "!";
+    punkti = atlikusie * 10 + 15;
+    zina = "Ieroči atrasti! " + speletajs + " atrada ieročus vietā: " + vieta + "!";
     beigas = true;
   } else if (gajieni >= gajienuLimits) {
     punkti = 0;
-    zina = "Spēle galā, " + speletajs + "! Gājieni beigušies.";
+    zina = "Meklējuma beigas, " + speletajs + "! Gājieni beigušies.";
     beigas = true;
   } else {
-    zina = "Šeit dārgumu nav (" + vieta + "). Atlikuši gājieni: " + atlikusie;
+    zina = "Šeit ieroču nav (" + vieta + "). Atlikuši gājieni: " + atlikusie;
   }
 
   document.getElementById("atbilde").textContent = zina;
